@@ -84,6 +84,8 @@ async function loginUserController(req,res){
         process.env.JWT_SECRET,
         {expiresIn:"1d"}
     )
+    res.cookie("token",token)
+    res.status(200).json
 }
 
 module.exports={registerUserController}
