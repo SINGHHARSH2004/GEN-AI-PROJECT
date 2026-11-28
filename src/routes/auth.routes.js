@@ -11,5 +11,13 @@ const authController=require('../controllers/auth.controller')
 
 authRouter.post("/register",authController.registerUserController)
 
+/**
+ * @route Post/api/auth/login
+ * @description login user with email and password
+ * @access public
+ */
+
+authRouter.post("/login",authController.loginUserController)
+
 /**api logic goes in authController */
 module.exports=authRouter

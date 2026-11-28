@@ -85,7 +85,17 @@ async function loginUserController(req,res){
         {expiresIn:"1d"}
     )
     res.cookie("token",token)
-    res.status(200).json
+    res.status(200).json({
+        message:"user loggedIn sucessfully",
+        user:{
+            id:user._id,
+            username:user.username,
+            email:user.email
+        }
+    })
 }
 
-module.exports={registerUserController}
+module.exports={
+    registerUserController,
+    loginUserController
+}
