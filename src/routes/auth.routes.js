@@ -3,6 +3,8 @@ const {Router}=require('express')
 const authRouter=Router()
 
 const authController=require('../controllers/auth.controller')
+
+const authMiddleware=require('../middlewares/auth.middleware')
 /**
  * @route POST/api/auth/register
  * @description register a new user
@@ -32,8 +34,7 @@ authRouter.get("/logout",authController.logoutUserController)
  * @description get the logged in user details
  * @access private
  */
-authRouter.get("/get-me",authController.getMeController)
-
+authRouter.get("/get-me",authMiddleware.authUser,authController.getMeController)
 
 /**api logic goes in authController */
 module.exports=authRouter
