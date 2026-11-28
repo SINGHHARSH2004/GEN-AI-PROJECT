@@ -19,5 +19,21 @@ authRouter.post("/register",authController.registerUserController)
 
 authRouter.post("/login",authController.loginUserController)
 
+/**
+ * @route get/api/auth/logout
+ * @description clear token from user cookie and  add the token in blacklist
+ * @access public
+ */
+
+authRouter.get("/logout",authController.logoutUserController)
+
+/**
+ * @route get/api/auth/get-me
+ * @description get the logged in user details
+ * @access private
+ */
+authRouter.get("/get-me",authController.getMeController)
+
+
 /**api logic goes in authController */
 module.exports=authRouter
