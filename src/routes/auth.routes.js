@@ -10,4 +10,6 @@ const authController=require('../controllers/auth.controller')
  */
 
 authRouter.post("/register",authController.registerUserController)
+
+/**api logic goes in authController */
 module.exports=authRouter
