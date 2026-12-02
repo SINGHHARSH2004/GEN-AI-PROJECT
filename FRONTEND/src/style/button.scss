@@ -1,0 +1,22 @@
+.button{
+    border:none;
+    outline:none;
+    padding-inline: 1.5rem;
+    padding-block: 0.75rem;
+   border-radius: 1rem;
+   cursor: pointer;
+    
+   &.primary-button{
+    background-color: #e1034d;
+    color: wheat;
+    transition:all 0.3s ease-in-out;
+   }
+
+   &.primary-button:hover{
+    opacity: 0.8;
+   }
+   &.primary-button:active{
+    opacity: 0.4;
+    transform: scale(0.9);
+   }
+}
