@@ -15,7 +15,6 @@ const Login = () => {
 
 
             <div className="input-group">
-
               <label htmlFor="password">Password</label>
               <input type="password" id='password' name='password' placeholder='Enter Your Password' />
             </div>
