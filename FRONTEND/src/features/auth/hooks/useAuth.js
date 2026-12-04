@@ -1,0 +1,54 @@
+import {useContext} from 'react'
+import { AuthContext } from '../auth.context'
+
+import{login,register,logout,getMe} from '../services/auth.api'
+
+export const useAuth=()=>{
+    // Using the useContext hook to access the authentication context provided by the AuthProvider. This allows components to access and manipulate authentication-related state, such as the current user and loading status.
+    const  context=useContext(AuthContext)
+
+    // Destructuring the context object to extract the user, setUser, loading, and setLoading values. These values are used to manage the authentication state within the application.
+    const {user,setUser,loading,setLoading}=context
+
+const handleLogin=async({email,password})=>{
+    setLoading(true) 
+    try{  
+        const data=await login({email,password})
+        setUser(data.user)
+    }
+    catch(err){
+        
+    }finally{
+        setLoading(false)
+    }
+}
+
+
+const handleRegister=async({username,email,password})=>{
+    setLoading(true)
+   try{
+     const data=await register({username,email,password})
+    setUser(data.user)
+   }catch(err){
+
+   }
+   finally{
+    setLoading(false)
+   }
+}
+
+const handleLogout=async()=>{
+    setLoading(true)
+    try{
+        const data=await logout()
+        setUser(null)
+    }catch(err){
+
+    }
+    finally{
+        setLoading(false)
+    }
+}
+
+return{user,loading,handleLogin,handleRegister,handleLogout}
+}
