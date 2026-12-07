@@ -2,7 +2,7 @@ const {Router}=require('express')
 const authRouter=Router()
 
 
-// another way to write the above code is
+// another way to write the above code is  
 // const express=require('express')
 // const authRouter=express.Router()
 

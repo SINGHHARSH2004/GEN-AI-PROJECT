@@ -4,6 +4,10 @@ const Register = () => {
 
 
   const navigate=useNavigate();
+
+  const [username,setusername]=useState("")
+  const [email,setemail]=useState("")
+  const [password,setpassword]=useState("") 
    const handleSubmit=(e)=>{
   e.preventDefault()
   }

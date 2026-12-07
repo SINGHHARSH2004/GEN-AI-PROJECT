@@ -2,19 +2,22 @@ import React,{useState} from 'react'
 import {useNavigate,Link} from "react-router";
 import "../auth.form.scss"
 import { useAuth } from '../hooks/useAuth';
+
 const Login = () => {
   const {handleLogin,loading}=useAuth()
+  
   const [email,setemail]=useState("")
   const [password,setpassword]=useState("")
   const navigate=useNavigate();
   const handleSubmit=async(e)=>{
   e.preventDefault()
-   handleLogin({email,password})
+   await handleLogin({email,password})
+   navigate("/")
   }
 
 
       if(loading){
-        return <div>Loading...</div>
+        return (<main>  <h1>Loading....</h1></main>)
       }
   return (
     <main>  
