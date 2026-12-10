@@ -15,45 +15,27 @@ const api=axios.create({
 
 // Function to register a new user  
 export async function register({ username, email, password }) {
-  try {
-    // Sending a POST request to the backend API to register a new user
-    const response = await api.post(
-      "/api/v1/auth/register",
-      {
-        username,
-        email,
-        password,
-      },
-    //   {
-    //     // This option allows the browser to send cookies along with the request, which is necessary for maintaining sessions and authentication states.
-    //     withCredentials: true,
-    //   },
-    );
-    // Returning the response data from the backend API to the frontend
-    return response.data;
-  } catch (err) {
-    console.log(err);
-  }
+  const response = await api.post("/api/auth/register", {
+    username,
+    email,
+    password,
+  });
+  return response.data;
 }
 
 
 export async function login({ email, password }) {
-        try{
-            const response=await api.post("/api/v1/auth/login",{
-                email,
-                password
-            }
-            );
-            return response.data;
-        } catch (err) {
-            console.log(err);
-        }
+  const response=await api.post("/api/auth/login", {
+    email,
+    password
+  });
+  return response.data;
 }
 
 
 export async function logout(){
     try{
-        const response=await api.get("/api/v1/auth/logout",{
+        const response=await api.get("/api/auth/logout",{
            
         });
         return response.data;
@@ -64,10 +46,10 @@ export async function logout(){
 
 export async function getMe(){
     try{
-        const response=await api.get("/api/v1/auth/me",{
+        const response=await api.get("/api/auth/get-me",{
           
         });
-        return response.data;
+        return response.data.user;
     } catch (err) {
         console.log(err);
     }

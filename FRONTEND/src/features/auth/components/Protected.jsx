@@ -1,9 +1,8 @@
 import {useAuth} from '../hooks/useAuth';
-import{Navigate,Link} from "react-router";
-import React from 'react'
+import { Navigate } from "react-router";
 
-const Protected = (children) => {
-const{loading,user}=useAuth()
+const Protected = ({ children }) => {
+const { loading, user } = useAuth()
 
 
 if(loading){

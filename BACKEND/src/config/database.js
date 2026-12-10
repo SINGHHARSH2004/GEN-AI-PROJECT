@@ -1,18 +1,20 @@
 const mongoose=require("mongoose")
+const dns=require("node:dns")
 
 async function connectToDB(){
- try{
-  //  if (!process.env.MONGO_URI) {
-  //   throw new Error("MONGO_URI is missing")
-  //  }
+     const mongoUri = process.env.MONGO_URI
 
-   await mongoose.connect(process.env.MONGO_URI)
-  
-   console.log("connected to database")
- }
- catch(err){
-  throw err
- }
+     if (!mongoUri) {
+         throw new Error("MONGO_URI is missing from BACKEND/.env")
+     }
+
+     dns.setServers(["1.1.1.1", "8.8.8.8"])
+
+     await mongoose.connect(mongoUri, {
+         serverSelectionTimeoutMS:10000
+     })
+
+     console.log("Connected to MongoDB")
 }
 
 module.exports = connectToDB

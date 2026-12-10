@@ -1,0 +1,422 @@
+.interview-page {
+  --page-bg: #0e1117;
+  --panel-bg: #171c25;
+  --field-bg: #222736;
+  --border-color: #262e3c;
+  --muted-color: #929bad;
+  --accent-color: #ed0754;
+
+  min-height: 100vh;
+  width: 100%;
+  padding: 1.15rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--page-bg);
+  color: #f2f3f6;
+
+  .page-heading {
+    margin-bottom: 1.8rem;
+    text-align: center;
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.55rem, 3.1vw, 2rem);
+      font-weight: 750;
+      letter-spacing: -0.035em;
+
+      span {
+        color: #c00b4c;
+      }
+    }
+
+    p {
+      margin: 0.45rem 0 0;
+      color: var(--muted-color);
+      font-size: 0.75rem;
+      line-height: 1.6;
+    }
+  }
+
+  .interview-card {
+    width: min(100%, 900px);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 0.9rem;
+    background: var(--panel-bg);
+    box-shadow: 0 16px 38px rgb(0 0 0 / 12%);
+  }
+
+  .interview-fields {
+    min-height: 470px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .job-section,
+  .profile-section {
+    min-width: 0;
+    padding: 1.35rem 1.25rem 1.2rem;
+  }
+
+  .job-section {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border-color);
+  }
+
+  .section-heading {
+    min-height: 1.45rem;
+    margin-bottom: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+
+    h2 {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.85rem;
+      font-weight: 650;
+    }
+
+    svg {
+      width: 0.9rem;
+      height: 0.9rem;
+      fill: none;
+      stroke: var(--accent-color);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.7;
+    }
+  }
+
+  .tag {
+    padding: 0.22rem 0.45rem;
+    border: 1px solid rgb(237 7 84 / 20%);
+    border-radius: 0.28rem;
+    background: rgb(237 7 84 / 12%);
+    color: #ff6a94;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .job-textarea-wrap {
+    position: relative;
+    flex: 1;
+    min-height: 360px;
+    display: flex;
+  }
+
+  textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid transparent;
+    border-radius: 0.55rem;
+    outline: none;
+    padding: 0.9rem;
+    background: var(--field-bg);
+    color: #f2f3f6;
+    font: inherit;
+    font-size: 0.75rem;
+    line-height: 1.65;
+    resize: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+
+    &::placeholder {
+      color: #929bad;
+      opacity: 1;
+    }
+
+    &:focus {
+      border-color: rgb(237 7 84 / 55%);
+      box-shadow: 0 0 0 2px rgb(237 7 84 / 10%);
+    }
+  }
+
+  .job-textarea-wrap textarea {
+    flex: 1;
+    padding-bottom: 2rem;
+  }
+
+  .character-count {
+    position: absolute;
+    right: 0.85rem;
+    bottom: 0.75rem;
+    color: var(--muted-color);
+    font-size: 0.65rem;
+  }
+
+  .profile-section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .profile-heading {
+    justify-content: flex-start;
+    margin-bottom: 0.8rem;
+  }
+
+  .upload-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .upload-label-row {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+
+    label {
+      font-size: 0.7rem;
+      font-weight: 550;
+    }
+  }
+
+  .upload-dropzone {
+    min-height: 125px;
+    border: 1px dashed #353e50;
+    border-radius: 0.65rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    background: var(--field-bg);
+    cursor: pointer;
+    transition: border-color 150ms ease, background 150ms ease;
+
+    &:hover {
+      border-color: var(--accent-color);
+      background: #252b3b;
+    }
+
+    svg {
+      width: 1.45rem;
+      height: 1.45rem;
+      fill: none;
+      stroke: var(--accent-color);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 2;
+    }
+  }
+
+  .upload-primary {
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  .upload-secondary {
+    color: var(--muted-color);
+    font-size: 0.65rem;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  .upload-section:focus-within .upload-dropzone {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+  }
+
+  .or-divider {
+    margin: 0.75rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--muted-color);
+    font-size: 0.62rem;
+    font-weight: 600;
+
+    &::before,
+    &::after {
+      height: 1px;
+      flex: 1;
+      background: var(--border-color);
+      content: "";
+    }
+  }
+
+  .description-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+
+    label {
+      font-size: 0.7rem;
+      font-weight: 550;
+    }
+
+    textarea {
+      min-height: 105px;
+      border-color: rgb(237 7 84 / 32%);
+    }
+  }
+
+  .info-note {
+    margin-top: 0.75rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid #22365d;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    background: #172744;
+    color: #a9c7ff;
+
+    svg {
+      width: 0.85rem;
+      height: 0.85rem;
+      flex: 0 0 auto;
+      fill: #60a5fa;
+      stroke: #172744;
+      stroke-linecap: round;
+      stroke-width: 1.8;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.65rem;
+      line-height: 1.5;
+    }
+
+    strong {
+      color: #f2f3f6;
+    }
+  }
+
+  .card-footer {
+    min-height: 68px;
+    padding: 0.85rem 1.25rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    p {
+      margin: 0;
+      color: var(--muted-color);
+      font-size: 0.65rem;
+    }
+  }
+
+  .generate-button {
+    min-height: 40px;
+    padding: 0.65rem 1.2rem;
+    border: 0;
+    border-radius: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    background: #d9004b;
+    color: #fff;
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 150ms ease, transform 150ms ease;
+
+    &:hover {
+      background: #f00b5c;
+    }
+
+    &:active {
+      transform: translateY(1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #ff6a94;
+      outline-offset: 3px;
+    }
+
+    svg {
+      width: 0.85rem;
+      height: 0.85rem;
+      fill: currentColor;
+    }
+  }
+
+  .page-links {
+    margin-top: 1.6rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.4rem;
+
+    a {
+      color: var(--muted-color);
+      font-size: 0.65rem;
+      text-decoration: none;
+
+      &:hover {
+        color: #f2f3f6;
+      }
+    }
+  }
+
+  @media (max-width: 680px) {
+    padding: 1.5rem 1rem;
+
+    .page-heading {
+      margin-bottom: 1.25rem;
+
+      h1 {
+        font-size: 1.55rem;
+      }
+    }
+
+    .desktop-break {
+      display: none;
+    }
+
+    .interview-fields {
+      grid-template-columns: 1fr;
+    }
+
+    .job-section,
+    .profile-section {
+      padding: 1.15rem;
+    }
+
+    .job-section {
+      min-height: 320px;
+      border-right: 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .job-textarea-wrap {
+      min-height: 230px;
+    }
+
+    .card-footer {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .generate-button {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .page-links {
+      gap: 0.8rem;
+    }
+  }
+}
