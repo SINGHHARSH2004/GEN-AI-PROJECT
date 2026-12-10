@@ -7,6 +7,8 @@ const app=require("./src/app")
 // importing the connectToDB function from src/config/database.js
 const connectToDB=require("./src/config/database")
 
+const invokeGeminiAi=require("./src/services/ai.services")
+invokeGeminiAi()
 // starting the server after connecting to the database
 async function startServer() {
     await connectToDB()

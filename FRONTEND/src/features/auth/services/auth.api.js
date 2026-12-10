@@ -13,7 +13,7 @@ const api=axios.create({
     withCredentials:true,   
 })
 
-// Function to register a new user
+// Function to register a new user  
 export async function register({ username, email, password }) {
   try {
     // Sending a POST request to the backend API to register a new user

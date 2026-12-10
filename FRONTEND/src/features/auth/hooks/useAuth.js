@@ -1,4 +1,4 @@
-import {useContext} from 'react'
+import {useContext,useEffect} from 'react'
 import { AuthContext } from '../auth.context'
 
 import{login,register,logout,getMe} from '../services/auth.api'
@@ -49,6 +49,21 @@ const handleLogout=async()=>{
         setLoading(false)
     }
 }
+
+useEffect(()=>{
+        const getAndSetUser=async()=>{
+            try{
+                const user=await getMe()
+                setUser(user)
+            }catch(error){
+                console.error("Error fetching user:", error)
+            }finally{
+                setLoading(false)
+            }
+        }
+
+        getAndSetUser()
+    },[])
 
 return{user,loading,handleLogin,handleRegister,handleLogout}
 }
