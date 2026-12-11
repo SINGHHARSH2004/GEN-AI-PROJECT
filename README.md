@@ -1,6 +1,6 @@
 # GEN-AI-PROJECT — AI Interview Preparation Platform
 
-A full-stack web application that analyzes a candidate's resume PDF, self-description, and target job description using Google Gemini (`@google/genai`) to generate a personalized interview preparation report—including a match score, technical and behavioral questions with suggested answers, skill gaps, and a day-by-day preparation roadmap.
+A full-stack web application that analyzes a candidate's resume PDF, self-description, and target job description using Google Gemini (`@google/genai`) to generate and save a personalized interview preparation report—including a job title, match score, technical and behavioral questions with suggested answers, skill gaps, and a day-by-day preparation roadmap.
 
 ## Tech Stack
 
@@ -53,6 +53,10 @@ GEN-AI-PROJECT/
 │       └── features/
 │           ├── auth/
 │           └── interview/
+│               ├── hooks/useInterview.js
+│               ├── interview.context.jsx
+│               ├── pages/
+│               └── services/interview.api.js
 └── package.json
 ```
 
@@ -107,6 +111,8 @@ GOOGLE_GENAI_API_KEY=your_google_gemini_api_key
 | Method | Endpoint | Access | Description |
 | --- | --- | --- | --- |
 | `POST` | `/api/interview/` | Private | Upload a resume PDF (`resume`) along with `selfDescription` and `jobDescription` (`multipart/form-data`) to generate and save an AI interview report |
+| `GET` | `/api/interview/` | Private | Fetch all saved interview reports for the currently authenticated user |
+| `GET` | `/api/interview/report/:interviewId` | Private | Fetch a specific saved interview report by its ID |
 
 ## Frontend Routes
 
