@@ -57,4 +57,33 @@ async function generateInterViewReportController(req,res) {
     }
 
 }
-module.exports={generateInterViewReportController}
+
+async function getInterviewReportByIdController(req,res){
+    const {interviewId}=req.params
+
+    const interviewReport=await interviewReportModel.findOne({_id: interviewId,user:req.user.id})
+
+    if(!interviewReport){
+        return res.status(404).json({
+            message:"INterview report not found."
+        })
+    }
+
+    res.status(200).json({
+        message:"Interview report fetched sucessfully",
+        interviewReport
+    })
+}
+
+/**
+ * @description controller to get all inteview reports of logged inuser
+ */
+
+async function getAllInterviewReportsController(req,res){
+    const interviewReports=(await interviewReportModel.find({user:req.user.id})).toSorted({createdAt
+        :-1
+    })
+    
+}
+
+module.exports={generateInterViewReportController,getInterviewReportByIdController}

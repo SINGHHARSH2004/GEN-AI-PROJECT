@@ -11,5 +11,21 @@ const upload=require("../middlewares/file.middleware")
 interviewRouter.post("/",authMIddleware.authUser,upload.single("resume"),interviewController.generateInterViewReportController)
 
 
+/**
+ * @route GET/api/interview/report/:interviewId
+ * @description get interview report by interviewId
+ * @access private
+ */
+
+interviewRouter.get("/report/:interviewId",authMIddleware.authUser,interviewController.generateInterViewReportController)
+
+
+/**
+ * @route GET/api/interview/
+ * @description get allinterview report of loggd in user
+ * @access private
+ */
+
+interviewRouter.get("/",authMIddleware.authUser,interviewController.getAllInterview)
 
 module.exports=interviewRouter
