@@ -28,8 +28,9 @@ const interviewReportSchema=z.object({
         day:z.number().describe("the day number in the prepration plan,starting from 1"),
         focus:z.string().describe("the main focus of this day in the prepration plan,eg.data structure , system design, mock interview"),
         tasks:z.array(z.string()).describe("list of tasks  to be done this day to follow the prepration")
-    })).describe("A preparation plan for the candidate to improve their skills and prepare for the interview effectively")
+    })).describe("A preparation plan for the candidate to improve their skills and prepare for the interview effectively"),
 
+    title: z.string().describe("the title of the job which the inteview report is generated")
 })
 
 async function generateInterviewReport(resume,selfDescription,jobDescription){
@@ -38,15 +39,27 @@ async function generateInterviewReport(resume,selfDescription,jobDescription){
             Self Description:${selfDescription}
             Job Description:${jobDescription}`
 
-    const response=await ai.models.generateContent({
-        model:"gemini-3.5-flash-lite",
-        contents:prompt,
-        config:{
-            responseMimeType:"application/json",
-            responseJsonSchema:z.toJSONSchema(interviewReportSchema)
+    let response
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+        try {
+            response=await ai.models.generateContent({
+                model:"gemini-3.5-flash-lite",
+                contents:prompt,
+                config:{
+                    responseMimeType:"application/json",
+                    responseJsonSchema:z.toJSONSchema(interviewReportSchema)
 
+                }
+            })
+            break
+        } catch (error) {
+            if (error.status !== 503 || attempt === 2) {
+                throw error
+            }
+            await new Promise(resolve => setTimeout(resolve, 1000 * (2 ** attempt)))
         }
-    })
+    }
+
     const report=JSON.parse(response.text)
     return interviewReportSchema.parse(report)
 }

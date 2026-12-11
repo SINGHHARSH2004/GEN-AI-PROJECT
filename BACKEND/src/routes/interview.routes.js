@@ -17,7 +17,7 @@ interviewRouter.post("/",authMIddleware.authUser,upload.single("resume"),intervi
  * @access private
  */
 
-interviewRouter.get("/report/:interviewId",authMIddleware.authUser,interviewController.generateInterViewReportController)
+interviewRouter.get("/report/:interviewId",authMIddleware.authUser,interviewController.getInterviewReportByIdController)
 
 
 /**
@@ -26,6 +26,6 @@ interviewRouter.get("/report/:interviewId",authMIddleware.authUser,interviewCont
  * @access private
  */
 
-interviewRouter.get("/",authMIddleware.authUser,interviewController.getAllInterview)
+interviewRouter.get("/",authMIddleware.authUser,interviewController.getAllInterviewReportsController)
 
 module.exports=interviewRouter

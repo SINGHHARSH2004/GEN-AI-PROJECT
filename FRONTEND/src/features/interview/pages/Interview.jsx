@@ -1,62 +1,53 @@
-import { useState } from "react"
+import { useEffect,useState } from "react"
 import "../style/interview.scss"
+import { useInterview } from "../hooks/useInterview.js"
+import { useParams } from "react-router"
 
-const demoReport = {
-  matchScore: 78,
-  technicalQuestions: [
-    {
-      question: "How does the Node.js event loop handle asynchronous work?",
-      intention: "Check understanding of Node.js concurrency and non-blocking I/O.",
-      answer:
-        "The event loop coordinates callbacks and asynchronous operations so Node.js can perform non-blocking I/O on a single JavaScript thread.",
-    },
-    {
-      question: "How would you design a reliable message queue consumer?",
-      intention: "Assess understanding of delivery guarantees and failure handling.",
-      answer:
-        "Use acknowledgements, retry with backoff, idempotent handlers, and a dead-letter strategy for messages that repeatedly fail.",
-    },
-  ],
-  behavioralQuestions: [
-    {
-      question: "Tell me about a time you had to debug a difficult production issue.",
-      intention: "Understand the candidate's approach to investigation and communication.",
-      answer:
-        "Describe the symptoms, how you narrowed down the cause, the fix you applied, and what you changed to prevent a repeat.",
-    },
-  ],
-  skillGaps: [
-    { skill: "Redis", severity: "medium" },
-    { skill: "Message queue", severity: "high" },
-    { skill: "Event loop", severity: "low" },
-  ],
-  preparationPlan: [
-    {
-      day: 1,
-      focus: "Node.js fundamentals",
-      tasks: [
-        "Review the event loop and asynchronous patterns.",
-        "Practice explaining promises, async/await, and error handling.",
-      ],
-    },
-    {
-      day: 2,
-      focus: "Caching and messaging",
-      tasks: [
-        "Review Redis data structures and common caching strategies.",
-        "Study message delivery, retries, and dead-letter queues.",
-      ],
-    },
-  ],
-}
-
-function Interview({ report = demoReport }) {
+function Interview() {
   const [activeSection, setActiveSection] = useState("technical")
-  const technicalQuestions = report?.technicalQuestions ?? []
-  const behavioralQuestions = report?.behavioralQuestions ?? []
-  const preparationPlan = report?.preparationPlan ?? []
-  const skillGaps = report?.skillGaps ?? []
-  const matchScore = report?.matchScore
+  const [reportError,setReportError] = useState(null)
+  const { loading,report,getReportById } = useInterview()
+  const { interviewId } = useParams()
+  const currentReport = report?._id === interviewId ? report : null
+
+  useEffect(() => {
+    if (currentReport) {
+      return
+    }
+
+    getReportById(interviewId)
+      .then(() => {
+        setReportError(current => current?.interviewId === interviewId ? null : current)
+      })
+      .catch(error => {
+        setReportError({
+          interviewId,
+          message:error.response?.data?.message || error.message || "Could not load this interview report."
+        })
+      })
+  }, [currentReport, getReportById, interviewId])
+
+  if (loading && !currentReport) {
+    return (
+      <main className="interview-results">
+        <p>Loading your interview report...</p>
+      </main>
+    )
+  }
+
+  if (reportError?.interviewId === interviewId) {
+    return (
+      <main className="interview-results">
+        <p role="alert">{reportError.message}</p>
+      </main>
+    )
+  }
+
+  const technicalQuestions = currentReport?.technicalQuestions ?? []
+  const behavioralQuestions = currentReport?.behavioralQuestions ?? []
+  const preparationPlan = currentReport?.preparationPlan ?? []
+  const skillGaps = currentReport?.skillGaps ?? []
+  const matchScore = currentReport?.matchScore
   const sectionOptions = [
     { id: "technical", label: "Technical questions", count: technicalQuestions.length },
     { id: "behavioral", label: "Behavioral questions", count: behavioralQuestions.length },

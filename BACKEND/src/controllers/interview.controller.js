@@ -6,52 +6,63 @@ async function generateInterViewReportController(req,res) {
     let stage = "validating request"
 
     try {
-        if (!req.file) {
-            return res.status(400).json({ message:"Resume PDF is required" })
-        }
-
         const {selfDescription,jobDescription}=req.body
-        if (!selfDescription?.trim() || !jobDescription?.trim()) {
+        if (!jobDescription?.trim()) {
             return res.status(400).json({
-                message:"Self description and job description are required"
+                message:"Job description is required"
+            })
+        }
+        if (!req.file && !selfDescription?.trim()) {
+            return res.status(400).json({
+                message:"Upload a resume PDF or provide a self-description"
             })
         }
 
-        stage = "extracting resume text"
-        const parser = new pdfParse.PDFParse({ data:req.file.buffer })
-        let resumeResult
-        try {
-            resumeResult = await parser.getText()
-        } finally {
-            await parser.destroy()
-        }
-        const resumeContent = resumeResult.text
-        if (!resumeContent.trim()) {
-            return res.status(400).json({ message:"The uploaded PDF contains no extractable text" })
+        let resumeContent = ""
+        if (req.file) {
+            stage = "extracting resume text"
+            const parser = new pdfParse.PDFParse({ data:req.file.buffer })
+            let resumeResult
+            try {
+                resumeResult = await parser.getText()
+            } finally {
+                await parser.destroy()
+            }
+            resumeContent = resumeResult.text
+            if (!resumeContent.trim()) {
+                return res.status(400).json({ message:"The uploaded PDF contains no extractable text" })
+            }
         }
 
         stage = "generating interview report"
         const interviewReportByAi=await generateInterviewReport(
             resumeContent,
-            selfDescription,
+            selfDescription || "",
             jobDescription
         )
         stage = "saving interview report"
-        await interviewReportModel.create({
+        const savedReport = await interviewReportModel.create({
             user:req.user.id,
             resume:resumeContent,
-            selfDescription,
+            selfDescription:selfDescription || "",
             jobDescription,
             ...interviewReportByAi
         })
         return res.status(201).json({
             message:"Interview report generated successfully",
-            report:interviewReportByAi
+            interviewReport:{
+                ...interviewReportByAi,
+                _id:savedReport._id
+            }
         })
     } catch (error) {
         console.error(`Failed while ${stage}:`, error)
-        return res.status(500).json({
-            message:"Failed to generate interview report",
+        const upstreamUnavailable = stage === "generating interview report" &&
+            (error.status === 503 || error.statusCode === 503)
+        return res.status(upstreamUnavailable ? 503 : 500).json({
+            message:upstreamUnavailable
+                ? "The AI service is temporarily unavailable. Please try again."
+                : "Failed to generate interview report",
             stage
         })
     }
@@ -80,10 +91,20 @@ async function getInterviewReportByIdController(req,res){
  */
 
 async function getAllInterviewReportsController(req,res){
-    const interviewReports=(await interviewReportModel.find({user:req.user.id})).toSorted({createdAt
-        :-1
+    const interviewReports=await interviewReportModel
+        .find({user:req.user.id})
+        .select("title matchScore createdAt")
+        .sort({createdAt:-1})
+
+    res.status(200).json({
+        message:"Interview reports fetched successfully",
+        interviewReports
     })
     
 }
 
-module.exports={generateInterViewReportController,getInterviewReportByIdController}
+module.exports={
+    generateInterViewReportController,
+    getInterviewReportByIdController,
+    getAllInterviewReportsController
+}
